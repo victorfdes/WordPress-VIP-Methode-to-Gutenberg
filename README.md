@@ -138,16 +138,3 @@ wp-content/plugins/newsroom-studio/
     editorial/sidebar.tsx      "Newsroom checks" PluginSidebar
   samples/methode-article.xml  Representative Methode export
 ```
-
-## Demo walkthrough
-
-1. **Tools → Methode Importer** → *Load sample article* → *Transform & create draft*.
-   Show the generated block markup, then open the draft.
-2. In the editor: the byline, sourced pull quote, fact box and figure are native,
-   editable blocks. Open **Newsroom checks** (sidebar) — read time, source count,
-   alt-text warning. Clear an image's alt text to trigger the warning live.
-3. In a terminal: `wp newsroom migrate … ` then re-run to show idempotency.
-4. Open the published article on the front end — every newsroom block is rendered
-   server-side by its `.pug` template (Phug), inside the normal WordPress request.
-   Show `templates/pug/*.pug` and the `wp-content/uploads/newsroom-pug-cache/`
-   compiled output to make the "Gutenberg → Pug, server-side" path concrete.
