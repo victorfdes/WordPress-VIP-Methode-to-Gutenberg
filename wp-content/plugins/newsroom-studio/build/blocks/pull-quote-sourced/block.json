@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "newsroom/pull-quote-sourced",
+  "title": "Sourced Pull Quote",
+  "category": "text",
+  "icon": "format-quote",
+  "description": "A pull quote with structured attribution and source/affiliation, for accountable newsroom quoting.",
+  "keywords": [
+    "quote",
+    "pullquote",
+    "attribution",
+    "source",
+    "newsroom"
+  ],
+  "textdomain": "newsroom-studio",
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "attributes": {
+    "quote": {
+      "type": "string",
+      "default": ""
+    },
+    "attribution": {
+      "type": "string",
+      "default": ""
+    },
+    "source": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style.scss",
+  "render": "file:./render.php"
+}
