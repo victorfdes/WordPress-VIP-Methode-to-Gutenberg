@@ -1,0 +1,44 @@
+.nrs-byline {
+	margin: 1rem 0 1.5rem;
+	padding-bottom: 1rem;
+	border-bottom: 1px solid #e2e2e4;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+	&__line {
+		margin: 0;
+		font-size: 1rem;
+	}
+
+	&__by {
+		color: #6b6b70;
+	}
+
+	&__authors {
+		font-weight: 700;
+		color: #111;
+	}
+
+	&__role {
+		color: #6b6b70;
+	}
+
+	&__dateline {
+		margin: 0.25rem 0 0;
+		font-size: 0.8rem;
+		letter-spacing: 0.02em;
+		color: #6b6b70;
+	}
+
+	&__location {
+		font-weight: 700;
+		text-transform: uppercase;
+		color: #111;
+	}
+
+	&__source {
+		margin: 0.25rem 0 0;
+		font-size: 0.78rem;
+		font-style: italic;
+		color: #8a8a8f;
+	}
+}
