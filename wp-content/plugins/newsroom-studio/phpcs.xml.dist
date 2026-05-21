@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<ruleset name="Newsroom Studio">
+	<description>VIP-oriented coding standards for the Newsroom Studio plugin.</description>
+
+	<file>.</file>
+	<exclude-pattern>*/build/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg value="ps"/>
+
+	<!-- The WordPress VIP Go ruleset is what VIP code review enforces. -->
+	<rule ref="WordPress-VIP-Go"/>
+
+	<config name="testVersion" value="8.1-"/>
+	<config name="minimum_supported_wp_version" value="6.5"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array" value="newsroom-studio"/>
+		</properties>
+	</rule>
+</ruleset>
