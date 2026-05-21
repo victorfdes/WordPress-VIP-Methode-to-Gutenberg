@@ -1,0 +1,24 @@
+include _blocks/mixins
+
+doctype html
+html(lang='en-AU')
+  head
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+    title= title + ' · Newsroom Studio'
+    style!= css
+  body
+    main.nrs-shell
+      article.nrs-article
+        header.nrs-article__masthead
+          span.nrs-article__brand Newsroom Studio
+          span.nrs-article__rendered Rendered headless via Pug
+        h1.nrs-article__headline= title
+        each b in blocks
+          +renderBlock(b)
+        footer.nrs-article__foot
+          if guid
+            p.nrs-article__meta Methode GUID: #{guid}
+          p.nrs-article__meta
+            | Source post:&nbsp;
+            a(href=link)= link
