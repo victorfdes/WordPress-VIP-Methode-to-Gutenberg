@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "newsroom/key-facts",
+	"title": "Key Facts",
+	"category": "text",
+	"icon": "editor-ul",
+	"description": "An editorial 'at a glance' fact box with a titled, repeatable list of key points.",
+	"keywords": [ "facts", "key points", "at a glance", "newsroom", "summary" ],
+	"textdomain": "newsroom-studio",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"spacing": { "margin": true, "padding": true }
+	},
+	"attributes": {
+		"heading": { "type": "string", "default": "Key facts" },
+		"variant": { "type": "string", "default": "at-a-glance" },
+		"facts": { "type": "array", "default": [] }
+	},
+	"editorScript": "file:./index.ts",
+	"style": "file:./style.scss",
+	"render": "file:./render.php"
+}
