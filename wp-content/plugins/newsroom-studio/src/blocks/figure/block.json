@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "newsroom/figure",
+	"title": "Newsroom Figure",
+	"category": "media",
+	"icon": "format-image",
+	"description": "An image with caption and a separate, structured credit line — server-rendered for consistent newsroom presentation.",
+	"keywords": [ "image", "figure", "photo", "credit", "newsroom" ],
+	"textdomain": "newsroom-studio",
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"attributes": {
+		"url": { "type": "string", "default": "" },
+		"alt": { "type": "string", "default": "" },
+		"caption": { "type": "string", "default": "" },
+		"credit": { "type": "string", "default": "" }
+	},
+	"editorScript": "file:./index.ts",
+	"style": "file:./style.scss",
+	"render": "file:./render.php"
+}
