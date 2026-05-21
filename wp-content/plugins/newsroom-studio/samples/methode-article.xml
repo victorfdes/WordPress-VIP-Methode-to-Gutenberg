@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Methode (EidosMedia) article export — representative structure.
+  Newsrooms running Methode export articles as namespaced XML with a <head>
+  (headline, standfirst/subhead, byline, dateline, source) and a flow-ordered
+  <body> of typed elements (para, crosshead, pullquote, media, factbox).
+-->
+<methode:article
+	xmlns:methode="http://www.eidosmedia.com/methode/2.0"
+	guid="NCA-AUS-20260521-000147"
+	status="published">
+	<head>
+		<headline>Sydney swelters as autumn heatwave shatters May temperature records</headline>
+		<subhead>The mercury pushed past 34C across the basin on Thursday as forecasters warned of an unusually warm and humid end to autumn.</subhead>
+		<byline>
+			<author>Jane Doe</author>
+			<author>Tom Rivers</author>
+			<role>Climate and Environment Reporters</role>
+		</byline>
+		<dateline location="SYDNEY" date="2026-05-21T16:30:00+10:00"/>
+		<source>The Australian</source>
+	</head>
+	<body>
+		<para>Sydney has recorded its hottest May day in more than a decade, with the temperature at Observatory Hill climbing to <em>34.2 degrees</em> shortly after 2pm — more than 12 degrees above the seasonal average.</para>
+		<para>The unseasonable burst of heat sent commuters scrambling for shade and prompted health authorities to issue an advisory for older residents and those with chronic conditions.</para>
+		<crosshead>A city caught off guard</crosshead>
+		<para>Across the CBD, office workers shed jackets and queued at cafes for cold drinks, while lifeguards reported a sudden surge of late-season swimmers at the city's beaches.</para>
+		<pullquote>
+			<text>We simply don't see numbers like this in late autumn. This is the kind of heat we'd expect in February, not May.</text>
+			<attribution>Dr Alan Mercer</attribution>
+			<source>Senior climatologist, Bureau of Meteorology</source>
+		</pullquote>
+		<media type="image" href="https://images.example.com/2026/05/bondi-autumn-heat.jpg">
+			<alt>Crowds of swimmers and sunbathers packed onto Bondi Beach under a hazy sky</alt>
+			<caption>Beachgoers flocked to Bondi as Sydney baked through a record-breaking May afternoon.</caption>
+			<credit>Picture: AAP / Newsroom Studio</credit>
+		</media>
+		<para>The Bureau of Meteorology said a slow-moving high-pressure system had drawn hot, dry air down from the continent's interior, with a cooler southerly change not expected to reach the coast until Saturday morning.</para>
+		<factbox title="At a glance">
+			<item>Sydney reached 34.2C — the warmest May day since 2014.</item>
+			<item>Overnight minimums stayed above 19C across the metropolitan area.</item>
+			<item>A cooler southerly change is forecast to arrive by Saturday.</item>
+			<item>Total fire bans remain in place for the Greater Sydney region.</item>
+		</factbox>
+		<para>Climate scientists cautioned that while a single hot day cannot be attributed to climate change, the frequency of out-of-season heat events has risen sharply over the past two decades.</para>
+	</body>
+</methode:article>
