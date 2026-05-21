@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Note: wp-content/plugins/newsroom-studio/build/ IS committed so the plugin
+# works on clone without a build step.
+
+# WordPress core / bundled code — track only our custom plugin.
+/wp-content/upgrade/
+/wp-content/upgrade-temp-backup/
+/wp-content/uploads/
+/wp-content/index.php
+/wp-content/themes/
+/wp-content/plugins/*
+!/wp-content/plugins/newsroom-studio/
+
+# Env / local
+.env
+
+# Build noise
+*.log
+.DS_Store
+pug-renderer/out/
