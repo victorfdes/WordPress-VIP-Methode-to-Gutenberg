@@ -1,13 +1,14 @@
 <?php
 /**
- * Server render for newsroom/figure.
+ * Server render for newsroom/figure — builds a view model and renders it via a
+ * Pug template (server-side, in the WordPress render lifecycle).
  *
  * @var array $attributes Block attributes.
  *
  * @package NewsroomStudio
  */
 
-$url     = isset( $attributes['url'] ) ? esc_url( (string) $attributes['url'] ) : '';
+$url     = isset( $attributes['url'] ) ? esc_url_raw( (string) $attributes['url'] ) : '';
 $alt     = isset( $attributes['alt'] ) ? (string) $attributes['alt'] : '';
 $caption = isset( $attributes['caption'] ) ? (string) $attributes['caption'] : '';
 $credit  = isset( $attributes['credit'] ) ? (string) $attributes['credit'] : '';
@@ -16,17 +17,15 @@ if ( '' === $url ) {
 	return;
 }
 
-$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'nrs-figure' ) );
-$has_caption        = '' !== trim( wp_strip_all_tags( $caption ) ) || '' !== $credit;
-?>
-<figure <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped. ?>>
-	<img src="<?php echo esc_url( $url ); ?>" alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" />
-	<?php if ( $has_caption ) : ?>
-		<figcaption class="nrs-figure__caption">
-			<span class="nrs-figure__text"><?php echo wp_kses_post( $caption ); ?></span>
-			<?php if ( '' !== $credit ) : ?>
-				<span class="nrs-figure__credit"><?php echo esc_html( $credit ); ?></span>
-			<?php endif; ?>
-		</figcaption>
-	<?php endif; ?>
-</figure>
+$wrapper = get_block_wrapper_attributes( array( 'class' => 'nrs-figure' ) );
+
+$data = array(
+	'attrs'   => \NewsroomStudio\Pug_Renderer::attributes_to_array( $wrapper ),
+	'url'     => $url,
+	'alt'     => $alt,
+	'caption' => wp_kses_post( $caption ),
+	'credit'  => $credit,
+);
+
+// url/alt/credit are escaped within the Pug template; caption is pre-sanitised.
+echo \NewsroomStudio\Pug_Renderer::instance()->render( 'figure', $data ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

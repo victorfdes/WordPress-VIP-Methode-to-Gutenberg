@@ -1,0 +1,8 @@
+//- newsroom/key-facts — `heading` and `facts` are pre-sanitised (wp_kses_post)
+//- in PHP, so they are emitted unescaped (!=). `attrs` is the block wrapper.
+aside&attributes(attrs)
+  p.nrs-key-facts__heading!= heading
+  ul.nrs-key-facts__list
+    each fact in facts
+      li.nrs-key-facts__item
+        span!= fact

@@ -1,10 +1,9 @@
 <?php
 /**
- * Server render for newsroom/key-facts.
+ * Server render for newsroom/key-facts — builds a view model and renders it via
+ * a Pug template (server-side, in the WordPress render lifecycle).
  *
- * @var array    $attributes Block attributes.
- * @var string   $content    Block default content.
- * @var WP_Block $block      Block instance.
+ * @var array $attributes Block attributes.
  *
  * @package NewsroomStudio
  */
@@ -26,17 +25,17 @@ if ( '' === trim( wp_strip_all_tags( $heading ) ) && empty( $facts ) ) {
 	return;
 }
 
-$wrapper_attributes = get_block_wrapper_attributes(
+$wrapper = get_block_wrapper_attributes(
 	array(
 		'class' => 'nrs-key-facts is-variant-' . sanitize_html_class( $variant ),
 	)
 );
-?>
-<aside <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped. ?>>
-	<p class="nrs-key-facts__heading"><?php echo wp_kses_post( $heading ); ?></p>
-	<ul class="nrs-key-facts__list">
-		<?php foreach ( $facts as $fact ) : ?>
-			<li class="nrs-key-facts__item"><span><?php echo wp_kses_post( (string) $fact ); ?></span></li>
-		<?php endforeach; ?>
-	</ul>
-</aside>
+
+$data = array(
+	'attrs'   => \NewsroomStudio\Pug_Renderer::attributes_to_array( $wrapper ),
+	'heading' => wp_kses_post( $heading ),
+	'facts'   => array_map( static fn( $fact ) => wp_kses_post( (string) $fact ), $facts ),
+);
+
+// Output is escaped within the Pug template (see render discipline in the .pug).
+echo \NewsroomStudio\Pug_Renderer::instance()->render( 'key-facts', $data ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

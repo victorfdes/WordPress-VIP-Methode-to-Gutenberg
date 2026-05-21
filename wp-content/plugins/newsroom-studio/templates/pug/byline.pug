@@ -1,0 +1,19 @@
+//- newsroom/byline — plain text fields, escaped by Phug (=). i18n labels are
+//- supplied by PHP. `attrs` is the block wrapper.
+div&attributes(attrs)
+  p.nrs-byline__line
+    span.nrs-byline__by= byLabel
+    span.nrs-byline__authors= authors
+    if role
+      span.nrs-byline__role= ', ' + role
+  if location || dateline
+    p.nrs-byline__dateline
+      if location
+        span.nrs-byline__location= location
+      if location && dateline
+        |  &middot;
+        |
+      if dateline
+        time(datetime=datetime)= dateline
+  if source
+    p.nrs-byline__source= sourceLabel + source

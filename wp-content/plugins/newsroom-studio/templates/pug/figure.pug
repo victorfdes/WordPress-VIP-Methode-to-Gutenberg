@@ -1,0 +1,10 @@
+//- newsroom/figure — `url`/`alt`/`credit` escaped by Phug (=); `caption` is
+//- pre-sanitised (wp_kses_post) in PHP and emitted unescaped (!=).
+figure&attributes(attrs)
+  img(src=url alt=alt loading='lazy')
+  if caption || credit
+    figcaption.nrs-figure__caption
+      if caption
+        span.nrs-figure__text!= caption
+      if credit
+        span.nrs-figure__credit= credit

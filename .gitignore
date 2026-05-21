@@ -20,4 +20,3 @@ vendor/
 # Build noise
 *.log
 .DS_Store
-pug-renderer/out/

@@ -1,0 +1,11 @@
+//- newsroom/pull-quote-sourced — `quote` is pre-sanitised (wp_kses_post) in PHP
+//- and emitted unescaped (!=); attribution/source are escaped by Phug (=).
+figure&attributes(attrs)
+  blockquote.nrs-pullquote__quote
+    p!= quote
+  if attribution || source
+    figcaption.nrs-pullquote__cite
+      if attribution
+        span.nrs-pullquote__name= attribution
+      if source
+        span.nrs-pullquote__source= source

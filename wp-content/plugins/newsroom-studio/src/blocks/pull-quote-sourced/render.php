@@ -1,6 +1,7 @@
 <?php
 /**
- * Server render for newsroom/pull-quote-sourced.
+ * Server render for newsroom/pull-quote-sourced — builds a view model and
+ * renders it via a Pug template (server-side, in the WordPress render lifecycle).
  *
  * @var array $attributes Block attributes.
  *
@@ -15,20 +16,14 @@ if ( '' === trim( wp_strip_all_tags( $quote ) ) ) {
 	return;
 }
 
-$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'nrs-pullquote' ) );
-?>
-<figure <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped. ?>>
-	<blockquote class="nrs-pullquote__quote">
-		<p><?php echo wp_kses_post( $quote ); ?></p>
-	</blockquote>
-	<?php if ( '' !== $attribution || '' !== $source ) : ?>
-		<figcaption class="nrs-pullquote__cite">
-			<?php if ( '' !== $attribution ) : ?>
-				<span class="nrs-pullquote__name"><?php echo esc_html( $attribution ); ?></span>
-			<?php endif; ?>
-			<?php if ( '' !== $source ) : ?>
-				<span class="nrs-pullquote__source"><?php echo esc_html( $source ); ?></span>
-			<?php endif; ?>
-		</figcaption>
-	<?php endif; ?>
-</figure>
+$wrapper = get_block_wrapper_attributes( array( 'class' => 'nrs-pullquote' ) );
+
+$data = array(
+	'attrs'       => \NewsroomStudio\Pug_Renderer::attributes_to_array( $wrapper ),
+	'quote'       => wp_kses_post( $quote ),
+	'attribution' => $attribution,
+	'source'      => $source,
+);
+
+// Output is escaped within the Pug template (see the .pug).
+echo \NewsroomStudio\Pug_Renderer::instance()->render( 'pull-quote-sourced', $data ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

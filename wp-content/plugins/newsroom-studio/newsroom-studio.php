@@ -23,11 +23,16 @@ define( 'NEWSROOM_STUDIO_VERSION', '1.0.0' );
 define( 'NEWSROOM_STUDIO_PATH', plugin_dir_path( __FILE__ ) );
 define( 'NEWSROOM_STUDIO_URL', plugin_dir_url( __FILE__ ) );
 
+// Composer autoloader (Phug / pug-php). Guarded so a missing vendor/ never fatals.
+if ( file_exists( NEWSROOM_STUDIO_PATH . 'vendor/autoload.php' ) ) {
+	require_once NEWSROOM_STUDIO_PATH . 'vendor/autoload.php';
+}
+
 require_once NEWSROOM_STUDIO_PATH . 'includes/class-methode-parser.php';
 require_once NEWSROOM_STUDIO_PATH . 'includes/class-block-serializer.php';
 require_once NEWSROOM_STUDIO_PATH . 'includes/class-migrator.php';
 require_once NEWSROOM_STUDIO_PATH . 'includes/class-admin-importer.php';
-require_once NEWSROOM_STUDIO_PATH . 'includes/class-rest-blocks.php';
+require_once NEWSROOM_STUDIO_PATH . 'includes/class-pug-renderer.php';
 
 /**
  * Register every block found in the build directory.
@@ -84,8 +89,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	\WP_CLI::add_command( 'newsroom migrate', __NAMESPACE__ . '\\Migrate_Command' );
 }
 
-// Boot the admin importer page and the headless REST endpoint.
+// Boot the admin importer page.
 add_action( 'plugins_loaded', static function (): void {
 	( new Admin_Importer() )->init();
-	( new REST_Blocks() )->init();
 } );
